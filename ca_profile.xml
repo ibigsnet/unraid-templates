@@ -2,6 +2,7 @@
 <CommunityApplications>
   <Profile>
 RifleJock Unraid plugins: Storage Guard, Thunderbolt Net, Fabric Routing, NBD Export, VNC Bind, USB Map, and Guest Nest.
+Docker template: Project Reclaimer dedicated servers.
 CA installs from each project's main branch. Catalog: github.com/ibigsnet/unraid-templates.
 Lab WIP: each project's testing raw .plg (not CA).
 Support via each app Project and Support links.

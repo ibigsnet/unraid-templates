@@ -1,6 +1,6 @@
 # unraid-templates
 
-Community Applications catalog for **RifleJock / ibigsnet** Unraid plugins.
+Community Applications catalog for **RifleJock / ibigsnet** Unraid plugins and Docker templates.
 
 ## Plugins
 
@@ -13,6 +13,17 @@ Community Applications catalog for **RifleJock / ibigsnet** Unraid plugins.
 | **VNC Bind** | `…/VncBind/**main**/vncbind.plg` | [VncBind](https://github.com/ibigsnet/VncBind) |
 | **USB Map** | `…/UsbMap/**main**/usbmap.plg` | [UsbMap](https://github.com/ibigsnet/UsbMap) |
 | **Guest Nest** | `…/GuestNest/**main**/guestnest.plg` | [GuestNest](https://github.com/ibigsnet/GuestNest) |
+
+## Docker apps
+
+| App | Image | Guide |
+|-----|-------|-------|
+| **Project Reclaimer dedicated servers** | `ghcr.io/projectreclaimer/project-reclaimer-dedicated` | [Quick start: Docker](https://projectreclaimer.dev/docs/hosting/docker) |
+
+- The template is [`templates/project-reclaimer-dedicated.xml`](templates/project-reclaimer-dedicated.xml). The image contains no game files: you mount your own.
+- Template questions: this repository's issues. The servers themselves: the project's hosting guide.
+
+## Channels
 
 - This catalog: branch **`main` only**.
 - Plugin install URLs are each project’s **`main`** branch `.plg`.
