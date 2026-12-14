@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Project-Reclaimer-Dedicated-Multi</Name>
+  <Repository>ghcr.io/projectreclaimer/project-reclaimer-dedicated:latest</Repository>
+  <Registry>https://github.com/orgs/ProjectReclaimer/packages/container/package/project-reclaimer-dedicated</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/ibigsnet/unraid-templates/issues</Support>
+  <Project>https://projectreclaimer.dev</Project>
+  <ReadMe>https://projectreclaimer.dev/docs/hosting/docker</ReadMe>
+  <Overview>This Docker runs several Project Reclaimer dedicated servers in one container, natively on Linux: every server in dedicated.toml, sharing one copy of the game files and one server list.&#xD;
+&#xD;
+GAME FILES: the image contains none. Point 'Game files' at Halo 3's files from your own copy of Halo: The Master Chief Collection.&#xD;
+&#xD;
+FIRST START: a commented dedicated.toml with two example servers is written to the server folder. Add a [[server]] block for each further server, then restart the container.&#xD;
+&#xD;
+PORTS: each server needs its own UDP game port, forwarded in your router with the same number. The public server lists show up to four servers for one internet address.&#xD;
+&#xD;
+UPDATE NOTICE: update the container while the servers are empty to get a new version of the game.&#xD;
+&#xD;
+Use this or the Project-Reclaimer-Dedicated template, not both. Guide: https://projectreclaimer.dev/docs/hosting/docker</Overview>
+  <Category>GameServers:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/ibigsnet/unraid-templates/main/templates/project-reclaimer-dedicated-multi.xml</TemplateURL>
+  <Icon>https://projectreclaimer.dev/assets/img/apple-touch-icon.png</Icon>
+  <ExtraParams>--restart=unless-stopped --stop-signal=SIGINT --stop-timeout=30 --security-opt=no-new-privileges:true</ExtraParams>
+  <PostArgs/>
+  <Requires>Halo 3's files from your own installation of Halo: The Master Chief Collection (the container downloads no game files). About 3 to 4 GB of memory for each running server, more for large lobbies and mods.</Requires>
+  <Config Name="Server folder" Target="/server" Default="/mnt/user/appdata/project-reclaimer/server" Mode="rw" Description="Everything the servers keep: dedicated.toml (the settings), playlists, bans, mods (content/) and each server&#x27;s data. The first start creates what is missing." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/project-reclaimer/server</Config>
+  <Config Name="Game files (your own MCC)" Target="/server/game" Default="/mnt/user/appdata/project-reclaimer/server/game" Mode="ro" Description="Halo 3&#x27;s files from your own installation of Halo: The Master Chief Collection, with their folders: halo3/halo3.dll, halo3/maps/shared.map, and halo3/maps/MAP.map with halo3/maps/info/MAP.mapinfo for each map you host (campaign.map and 040_voi.map too, for Forge&#x27;s campaign vehicles and AI). You can also point this at MCC&#x27;s own folder. Mounted read-only: the servers never change it. Until the files are there the container waits, checks again every 15 seconds and says in its log what is missing." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/project-reclaimer/server/game</Config>
+  <Config Name="Cache" Target="/cache" Default="/mnt/user/appdata/project-reclaimer/cache" Mode="rw" Description="What the server builds from your game files, kept so the next start is quick. Safe to delete: it is built again." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/project-reclaimer/cache</Config>
+  <Config Name="Master port (TCP)" Target="49175" Default="49175" Mode="tcp" Description="Your own server list, which players&#x27; games can read. Forwarding it in your router is recommended, not needed: your servers are also listed on the project&#x27;s public lists. Keep the same number on both sides. Not used on the Host network type." Type="Port" Display="always" Required="false" Mask="false">49175</Config>
+  <Config Name="Master port (UDP)" Target="49175" Default="49175" Mode="udp" Description="How your servers and joining players reach your own server list. Forward it together with the TCP one. Keep the same number on both sides. Not used on the Host network type." Type="Port" Display="always" Required="false" Mask="false">49175</Config>
+  <Config Name="Game ports (UDP)" Target="49176-49179" Default="49176-49179" Mode="udp" Description="One UDP port for each server in dedicated.toml (its port setting): this range covers four servers, 49176 to 49179. Forward the whole range in your router for players outside your network, each number to the same number, or players may not reach that server. Four is also what the public server lists show for one internet address (everyone behind your router shares the four); widen the range only for servers that players join by address. Not used on the Host network type." Type="Port" Display="always" Required="false" Mask="false">49176-49179</Config>
+  <Config Name="Host name" Target="RECLAIMER_DEDICATED_HOST_NAME" Default="" Mode="" Description="Shown beneath each server&#x27;s name in the server browser. Empty: the one in dedicated.toml." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Join password" Target="RECLAIMER_DEDICATED_PASSWORD" Default="" Mode="" Description="Password players need to join (the same for every server: set one server&#x27;s own in dedicated.toml). Empty: none, or the one in dedicated.toml." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Public address" Target="RECLAIMER_DEDICATED_PUBLIC_ADDRESS" Default="" Mode="" Description="The address the server lists show for the servers: an IPv4 address or a DNS name. Leave it empty: the lists then show the address they see the servers come from, which is your router&#x27;s. If you set it, it must be the address this machine&#x27;s traffic leaves from, and the game ports must be forwarded, or the servers may not be listed." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Hidden" Target="RECLAIMER_DEDICATED_HIDDEN" Default="" Mode="" Description="true keeps the servers off every server list: players join by address only. Empty: dedicated.toml decides (listed unless it says otherwise)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Players per server" Target="RECLAIMER_DEDICATED_MAX_PLAYERS" Default="" Mode="" Description="Players a server admits at once (the same for every server: set one server&#x27;s own in dedicated.toml). Empty: dedicated.toml decides (16 unless you raise it there)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Admins" Target="RECLAIMER_DEDICATED_ADMINS" Default="" Mode="" Description="Player IDs (64 hex characters, comma separated) who may kick and ban, in addition to dedicated.toml&#x27;s. A player&#x27;s ID is shown on their profile in the game." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="UPnP" Target="RECLAIMER_DEDICATED_UPNP" Default="" Mode="" Description="true asks your router to forward the ports by itself. Works on the Host network type only." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Stats service" Target="RECLAIMER_DEDICATED_STATS_SERVER" Default="" Mode="" Description="Where finished games are reported so players earn progress. Empty: dedicated.toml decides, and without a setting there, the project&#x27;s public service. off reports nowhere." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Remote console password" Target="RECLAIMER_DEDICATED_RCON_PASSWORD" Default="" Mode="" Description="For moderation tools and bots: 8 to 128 characters. The remote console stays off while this is empty." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Remote console address" Target="RECLAIMER_DEDICATED_RCON_ADDRESS" Default="" Mode="" Description="Empty: 127.0.0.1 (inside the container only). For a tool on another machine set 0.0.0.0 and, on the Bridge network type, add a TCP port with each server&#x27;s game port number. Do that only behind a firewall." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="User ID" Target="PUID" Default="99" Mode="" Description="The servers run as this user, so the files they write belong to it. 99 is Unraid&#x27;s nobody." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="Group ID" Target="PGID" Default="100" Mode="" Description="100 is Unraid&#x27;s users group." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>

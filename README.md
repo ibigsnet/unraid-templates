@@ -18,9 +18,11 @@ Community Applications catalog for **RifleJock / ibigsnet** Unraid plugins and D
 
 | App | Image | Guide |
 |-----|-------|-------|
-| **Project Reclaimer dedicated servers** | `ghcr.io/projectreclaimer/project-reclaimer-dedicated` | [Quick start: Docker](https://projectreclaimer.dev/docs/hosting/docker) |
+| **Project Reclaimer dedicated server** (one server) | `ghcr.io/projectreclaimer/project-reclaimer-dedicated` | [Quick start: Docker](https://projectreclaimer.dev/docs/hosting/docker) |
+| **Project Reclaimer dedicated servers** (several servers behind one address) | the same image | the same guide |
 
-- The template is [`templates/project-reclaimer-dedicated.xml`](templates/project-reclaimer-dedicated.xml). The image contains no game files: you mount your own.
+- One server: [`templates/project-reclaimer-dedicated.xml`](templates/project-reclaimer-dedicated.xml). Several servers in one container, sharing the game files and one master: [`templates/project-reclaimer-dedicated-multi.xml`](templates/project-reclaimer-dedicated-multi.xml).
+- The image contains no game files: you mount your own.
 - Template questions: this repository's issues. The servers themselves: the project's hosting guide.
 
 ## Channels
