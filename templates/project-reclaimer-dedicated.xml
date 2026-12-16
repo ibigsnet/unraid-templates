@@ -9,24 +9,16 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/ibigsnet/unraid-templates/issues</Support>
   <Project>https://projectreclaimer.dev</Project>
-  <ReadMe>https://projectreclaimer.dev/docs/hosting/docker</ReadMe>
-  <Overview>This Docker runs a Project Reclaimer dedicated server, natively on Linux.&#xD;
-&#xD;
-GAME FILES: the image contains none. Point 'Game files' at Halo 3's files from your own copy of Halo: The Master Chief Collection.&#xD;
-&#xD;
-FIRST START: a commented dedicated.toml is written to the server folder. Edit it to name your server and pick its maps and playlists, then restart the container.&#xD;
-&#xD;
-UPDATE NOTICE: update the container while the server is empty to get a new version of the game.&#xD;
-&#xD;
-For several servers on one machine use the Project-Reclaimer-Dedicated-Multi template instead. Guide: https://projectreclaimer.dev/docs/hosting/docker</Overview>
+  <ReadMe>https://github.com/ibigsnet/unraid-templates#project-reclaimer-on-unraid</ReadMe>
+  <Overview>Host one Project Reclaimer server on Unraid using your Halo 3 files from MCC. Choose maps and playlists in dedicated.toml.</Overview>
   <Category>GameServers:</Category>
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/ibigsnet/unraid-templates/main/templates/project-reclaimer-dedicated.xml</TemplateURL>
-  <Icon>https://projectreclaimer.dev/assets/img/apple-touch-icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/ibigsnet/unraid-templates/main/icons/project-reclaimer.png</Icon>
   <ExtraParams>--restart=unless-stopped --stop-signal=SIGINT --stop-timeout=30 --security-opt=no-new-privileges:true</ExtraParams>
   <PostArgs/>
   <Requires>Halo 3's files from your own installation of Halo: The Master Chief Collection (the container downloads no game files). About 3 to 4 GB of memory for each running server, more for large lobbies and mods.</Requires>
-  <Config Name="Server folder" Target="/server" Default="/mnt/user/appdata/project-reclaimer/server" Mode="rw" Description="Everything the servers keep: dedicated.toml (the settings), playlists, bans, mods (content/) and each server&#x27;s data. The first start creates what is missing." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/project-reclaimer/server</Config>
+  <Config Name="Server folder" Target="/server" Default="/mnt/user/appdata/project-reclaimer/server" Mode="rw" Description="On first start, the container creates dedicated.toml here. Edit the first [[server]] block to set the name, maps and playlists. Restart to apply your changes. This folder also holds playlists, bans, mods and server data." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/project-reclaimer/server</Config>
   <Config Name="Game files (your own MCC)" Target="/server/game" Default="/mnt/user/appdata/project-reclaimer/server/game" Mode="ro" Description="Halo 3&#x27;s files from your own installation of Halo: The Master Chief Collection, with their folders: halo3/halo3.dll, halo3/maps/shared.map, and halo3/maps/MAP.map with halo3/maps/info/MAP.mapinfo for each map you host (campaign.map and 040_voi.map too, for Forge&#x27;s campaign vehicles and AI). You can also point this at MCC&#x27;s own folder. Mounted read-only: the servers never change it. Until the files are there the container waits, checks again every 15 seconds and says in its log what is missing." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/project-reclaimer/server/game</Config>
   <Config Name="Cache" Target="/cache" Default="/mnt/user/appdata/project-reclaimer/cache" Mode="rw" Description="What the server builds from your game files, kept so the next start is quick. Safe to delete: it is built again." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/project-reclaimer/cache</Config>
   <Config Name="Master port (TCP)" Target="49175" Default="49175" Mode="tcp" Description="Your own server list, which players&#x27; games can read. Forwarding it in your router is recommended, not needed: your servers are also listed on the project&#x27;s public lists. Keep the same number on both sides. Not used on the Host network type." Type="Port" Display="always" Required="false" Mask="false">49175</Config>

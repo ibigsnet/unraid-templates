@@ -16,14 +16,22 @@ Community Applications catalog for **RifleJock / ibigsnet** Unraid plugins and D
 
 ## Docker apps
 
-| App | Image | Guide |
-|-----|-------|-------|
-| **Project Reclaimer dedicated server** (one server) | `ghcr.io/projectreclaimer/project-reclaimer-dedicated` | [Quick start: Docker](https://projectreclaimer.dev/docs/hosting/docker) |
-| **Project Reclaimer dedicated servers** (several servers behind one address) | the same image | the same guide |
+### Project Reclaimer on Unraid
 
-- One server: [`templates/project-reclaimer-dedicated.xml`](templates/project-reclaimer-dedicated.xml). Several servers in one container, sharing the game files and one master: [`templates/project-reclaimer-dedicated-multi.xml`](templates/project-reclaimer-dedicated-multi.xml).
-- The image contains no game files: you mount your own.
-- Template questions: this repository's issues. The servers themselves: the project's hosting guide.
+In **Apps**, search for **Project Reclaimer** and choose one template.
+
+| Template | Use it for | Default UDP game ports |
+|---|---|---|
+| [Dedicated](templates/project-reclaimer-dedicated.xml) | One server. It runs the first server in the file by default. | 49176 |
+| [Dedicated Multi](templates/project-reclaimer-dedicated-multi.xml) | Several servers sharing one container and one copy of the game files. | 49176–49179 |
+
+1. Set **Game files** to the folder containing `halo3/` from your own installation of *Halo: The Master Chief Collection*. The container reads these files without changing them. The image includes no game files.
+2. Start the container once, then stop it. Open `dedicated.toml` in **Server folder**. Set the server name, maps and playlists. Multi starts with two examples. Use one `[[server]]` block and a distinct UDP port for each server.
+3. Start the container. For internet play, forward each active UDP game port to the same port on Unraid. With Bridge networking, match the host and container port numbers. The public lists show up to four servers per public IP address.
+
+Both templates use `ghcr.io/projectreclaimer/project-reclaimer-dedicated:latest` and the same default ports and folders. Install just one with the defaults. Update the container in Unraid when the servers are empty.
+
+See the [hosting guide](https://projectreclaimer.dev/docs/hosting/docker) for server configuration and networking. Please report template issues [in this repository](https://github.com/ibigsnet/unraid-templates/issues).
 
 ## Channels
 
