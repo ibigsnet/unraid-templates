@@ -12,6 +12,14 @@
   <ReadMe>https://github.com/ibigsnet/unraid-templates#project-reclaimer-on-unraid</ReadMe>
   <Overview>Host multiple Project Reclaimer servers in one container. They share your Halo 3 files from MCC. Give each server its own UDP port.</Overview>
   <Category>GameServers:</Category>
+  <Date>2026-12-17</Date>
+  <Changes>
+### 2026.12.17
+- Checked with Project Reclaimer 0.10.14.
+- New setting, Games on each vote: choose how many games players vote on.
+- New setting, None of the above: show or hide None of the above on the vote.
+- New setting, Flashlight: give players a flashlight.
+  </Changes>
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/ibigsnet/unraid-templates/main/templates/project-reclaimer-dedicated-multi.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/ibigsnet/unraid-templates/main/icons/project-reclaimer.png</Icon>
@@ -34,6 +42,9 @@
   <Config Name="Stats service" Target="RECLAIMER_DEDICATED_STATS_SERVER" Default="" Mode="" Description="Where finished games are reported so players earn progress. Empty: dedicated.toml decides, and without a setting there, the project&#x27;s public service. off reports nowhere." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Remote console password" Target="RECLAIMER_DEDICATED_RCON_PASSWORD" Default="" Mode="" Description="For moderation tools and bots: 8 to 128 characters. The remote console stays off while this is empty." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
   <Config Name="Remote console address" Target="RECLAIMER_DEDICATED_RCON_ADDRESS" Default="" Mode="" Description="Empty: 127.0.0.1 (inside the container only). For a tool on another machine set 0.0.0.0 and, on the Bridge network type, add a TCP port with each server&#x27;s game port number. Do that only behind a firewall." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Games on each vote" Target="RECLAIMER_DEDICATED_VOTE_CHOICES" Default="" Mode="" Description="How many games players choose from after each game: 2 to 7, or 0 for no vote. Empty: dedicated.toml decides (3 unless you change it there). Players on game version 0.10.12 or older can only vote on 3 games. The same for every server: set one server&#x27;s own in dedicated.toml." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="None of the above" Target="RECLAIMER_DEDICATED_VOTE_VETO" Default="" Mode="" Description="false takes None of the above off the vote. Empty: dedicated.toml decides (on unless you change it there). Players on game version 0.10.12 or older can&#x27;t vote while it is off. The same for every server: set one server&#x27;s own in dedicated.toml." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Flashlight" Target="RECLAIMER_DEDICATED_FLASHLIGHT" Default="" Mode="" Description="true gives players a flashlight in Halo 3 multiplayer games. Empty: dedicated.toml decides (off unless you change it there). A game in your playlist can still set its own. The same for every server: set one server&#x27;s own in dedicated.toml." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="User ID" Target="PUID" Default="99" Mode="" Description="The servers run as this user, so the files they write belong to it. 99 is Unraid&#x27;s nobody." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
   <Config Name="Group ID" Target="PGID" Default="100" Mode="" Description="100 is Unraid&#x27;s users group." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
 </Container>
